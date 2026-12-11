@@ -1,0 +1,15 @@
+# Git Command Line
+
+## hook up Github rep0
+
+``` bash
+echo "# sparkle-down\n\nsparkly clean markdown skill\n" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/KevinOmega365/sparkle-down.git
+git push -u origin main
+```
+
+## pull origin
