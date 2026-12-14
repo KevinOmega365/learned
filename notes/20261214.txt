@@ -1,0 +1,8 @@
+# All your JSON
+
+## Lots of JSON
+
+JSONL (JSON Lines)
+NDJSON (Newline Delimited JSON)
+JSONC (JSON with Comments)
+BSON (Binary JSON)
