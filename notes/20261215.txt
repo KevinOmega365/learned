@@ -1,0 +1,10 @@
+# Pull all the repos
+
+``` PowerShell
+Get-ChildItem -Directory | ForEach-Object {
+    if (Test-Path "$($_.FullName)\.git") {
+        Write-Host "Pulling $($_.Name)..." -ForegroundColor Cyan
+        git -C $_.FullName pull
+    }
+}
+```
