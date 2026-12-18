@@ -1,6 +1,10 @@
 # Pull all the repos
 
 ``` PowerShell
+gci -Directory | ? { Test-Path "$($_.FullName)\.git" } | % { git -C $_.FullName pull }
+```
+
+``` PowerShell
 Get-ChildItem -Directory | ForEach-Object {
     if (Test-Path "$($_.FullName)\.git") {
         Write-Host "Pulling $($_.Name)..." -ForegroundColor Cyan
