@@ -1,0 +1,41 @@
+# Convert PowerPoint to PDF
+
+## One off
+
+``` PowerShell
+$ppt_path 'C:\Docs\slides.pptx'
+$pdf_path 'C:\Docs\slides.pdf'
+
+$app = New-Object -ComObject PowerPoint.Application
+$deck = $app.Presentations.Open($ppt_path)
+$deck.SaveAs($pdf_path, 32)
+$deck.Close()
+$app.Quit()
+
+```
+
+## Batch
+
+``` PowerShell
+$folderPath = "C:\Users\Kevin\Downloads"
+
+$app = New-Object -ComObject PowerPoint.Application
+$files = Get-ChildItem -Path $folderPath -Filter *.ppt*
+
+try {
+    foreach ($file in $files) {
+        $pdfPath = Join-Path -Path $file.DirectoryName -ChildPath ($file.BaseName + ".pdf")
+        
+        # Open silently: ReadOnly = True (-1), Untitled = False (0), WithWindow = False (0)
+        $deck = $app.Presentations.Open($file.FullName, -1, 0, 0)
+        $deck.SaveAs($pdfPath, 32)
+        $deck.Close()
+        
+        Write-Host "Converted: $($file.Name)"
+    }
+}
+finally {
+    $app.Quit()
+    [System.Runtime.Interopservices.Marshal]::ReleaseComObject($app) | Out-Null
+}
+```
