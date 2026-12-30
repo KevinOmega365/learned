@@ -1,0 +1,9 @@
+# Add Pocock Skills
+
+``` Terminal
+npx skills@latest add mattpocock/skills
+```
+
+``` Terminal
+/setup-matt-pocock-skills
+```
